@@ -98,7 +98,18 @@ def launchProcessingApp(filename: str, gender: str, race: str, launch_camera_app
             fortune=fortune,
             launch_camera_app=launch_camera_app
         )
+
+    def regenerate():
+        app.destroy()
+        launchProcessingApp(
+            filename=filename,
+            gender=gender,
+            race=race,
+            launch_camera_app=launch_camera_app
+        )
+    
     PushButton(main_box, text="Open Display App", command=open_display)
+    PushButton(main_box, text="Regenerate", command=regenerate)
     
     # Run the app
     app.display()
